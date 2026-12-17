@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Selectors Practice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="hero">
+    <h1 id="main-title">CSS Selectors</h1>
+    <p class="intro">
+      A small practice page for the five selector types I use most:
+      element, class, ID, group, and descendant selectors.
+      Press a button on any card and the matching elements light up.
+    </p>
+  </header>
+
+  <main class="cards">
+
+    <section class="card">
+      <h2>Element Selector</h2>
+      <p>
+        An element selector styles every element of one type. On this page all
+        headings use one color and all paragraphs use a different color.
+      </p>
+      <code>h1 { color: purple; }</code>
+      <code>p { color: slate; }</code>
+      <button type="button" class="try-btn" data-selector="h1, p">Highlight headings and paragraphs</button>
+    </section>
+
+    <section class="card">
+      <h2>Class Selector</h2>
+      <p>
+        A class selector starts with a dot and can be reused on many elements.
+        The words <span class="highlight">highlighted like this</span> use the
+        <span class="highlight">highlight</span> class, which adds a background
+        color and bold text.
+      </p>
+      <code>.highlight { background-color: yellow; font-weight: bold; }</code>
+      <button type="button" class="try-btn" data-selector=".highlight">Highlight the highlighted words</button>
+    </section>
+
+    <section class="card">
+      <h2>ID Selector</h2>
+      <p>
+        An ID selector starts with a hash and targets one single element.
+        The big page title at the top uses the main-title ID, so it is larger
+        and has its own unique color.
+      </p>
+      <code>#main-title { font-size: 3rem; color: pink; }</code>
+      <button type="button" class="try-btn" data-selector="#main-title">Highlight the main title</button>
+    </section>
+
+    <section class="card">
+      <h2>Group Selector</h2>
+      <p>
+        A group selector lists several selectors separated by commas, so one
+        rule styles them all. Here the main heading, section headings, and
+        paragraphs all share the same font family.
+      </p>
+      <code>h1, h2, p { font-family: 'Segoe UI', sans-serif; }</code>
+      <button type="button" class="try-btn" data-selector="h1, h2, p">Highlight h1, h2 and p</button>
+    </section>
+
+    <section class="card wide">
+      <h2>Descendant Selector</h2>
+      <p>
+        A descendant selector styles elements that sit inside another element.
+        The rule below only affects paragraphs that are inside a div.
+      </p>
+      <code>div p { color: green; }</code>
+
+      <div class="demo-box">
+        <p>This paragraph is inside a div, so the descendant selector styles it.</p>
+        <p>This second paragraph is also inside the div, so it gets the same style.</p>
+      </div>
+
+      <p class="outside-note">
+        This paragraph is outside any div, so the descendant selector leaves it alone.
+      </p>
+
+      <button type="button" class="try-btn" data-selector="div p">Highlight paragraphs inside divs</button>
+    </section>
+
+  </main>
+
+  <p class="status" id="status" aria-live="polite">Tip: try a button to see which elements each selector matches.</p>
+
+  <footer>
+    <p>Built with HTML, CSS, and JavaScript by Hassaan Mahmood.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
